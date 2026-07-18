@@ -1,28 +1,21 @@
-public class Singleton{
-    private static Singleton _instance = null;
-    private static object _lock = new object();
-    public static Singleton instance
-    {
-        // the implpementation here ensures that the singleton class is thread safe
-        get
-        {
-            if(_instance == null)
-            {
-                lock(_lock)
-                {
-                    if(_instance is null)
-                    {
-                        _instance = new Singleton();
-                    }
-                }
-            }
-            return _instance;
-        } 
-    }
+public sealed class Singleton
+{
+    // Eager initialization is simple and fully thread-safe in .NET
+    private static readonly Singleton _instance = new Singleton();
+
+    public static Singleton Instance => _instance;
 
     private Singleton()
     {
-        
     }
-    
+}
+
+
+public sealed class SingletonNew
+{
+    private static readonly System.Lazy<SingletonNew> _instance = new System.Lazy<SingletonNew>(() => new SingletonNew(), System.Threading.LazyThreadSafetyMode.ExecutionAndPublication);
+
+    public static SingletonNew Instance => _instance.Value;
+    private SingletonNew(){}   
+
 }
