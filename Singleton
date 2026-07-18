@@ -1,0 +1,28 @@
+public class Singleton{
+    private static Singleton _instance = null;
+    private static object _lock = new object();
+    public static Singleton instance
+    {
+        // the implpementation here ensures that the singleton class is thread safe
+        get
+        {
+            if(_instance == null)
+            {
+                lock(_lock)
+                {
+                    if(_instance is null)
+                    {
+                        _instance = new Singleton();
+                    }
+                }
+            }
+            return _instance;
+        } 
+    }
+
+    private Singleton()
+    {
+        
+    }
+    
+}
